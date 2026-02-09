@@ -1,4 +1,4 @@
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 from datetime import date
 
 class EmployeeBase(BaseModel):
@@ -12,8 +12,8 @@ class EmployeeCreate(EmployeeBase):
 class Employee(EmployeeBase):
     id: int
 
-    class Config:
-        orm_mode = True
+    # Updated for Pydantic V2
+    model_config = ConfigDict(from_attributes=True)
 
 
 class AttendanceBase(BaseModel):
@@ -27,5 +27,5 @@ class AttendanceCreate(AttendanceBase):
 class Attendance(AttendanceBase):
     id: int
 
-    class Config:
-        orm_mode = True
+    # Updated for Pydantic V2
+    model_config = ConfigDict(from_attributes=True)
